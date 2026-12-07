@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Checkout — Vynoox Wholesale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+.ck{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start;padding-bottom:60px}
+.ck form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--w);padding:36px;border-radius:32px;border:1px solid var(--line)}
+.ck .full{grid-column:1/-1}
+.ck h3{grid-column:1/-1;font-size:20px;letter-spacing:-.03em;margin:8px 0 4px}
+.ck h3:first-child{margin-top:0}
+.os{background:var(--w);border:1px solid var(--line);border-radius:32px;padding:28px;position:sticky;top:100px}
+.os h3{font-size:20px;margin-bottom:18px;letter-spacing:-.03em}
+.os .li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.os .li img{width:64px;height:80px;object-fit:cover;border-radius:12px;background:#d5d4cf}
+.os .li b{display:block;font-size:14.5px;line-height:1.3}
+.os .li small{color:var(--mut);font-size:13px}
+.os .tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.os .note{font-size:13.5px;color:var(--mut);margin-top:14px;line-height:1.45}
+.chk{display:flex;align-items:center;gap:10px;grid-column:1/-1;font-size:14.5px}
+.chk input{width:auto;margin:0}
+@media(max-width:900px){.ck{grid-template-columns:1fr}.os{position:static}}
+</style></head>
+<body data-page="checkout"><div class="bar">Wholesale only · Bundles of 5 and 10 pieces</div><header id="hd"></header>
+<main id="top">
+<section class="ph"><div class="wrap"><span class="eyebrow">Checkout</span><h1>Complete your order.</h1><p class="lead">Enter your contact and shipping details. We will confirm the order and process payment through our merchant account.</p></div></section>
+<section style="padding-top:20px"><div class="wrap ck">
+<form id="ckf">
+<h3>Contact details</h3>
+<input required name="name" placeholder="Full name *" aria-label="Full name">
+<input required type="email" name="email" placeholder="Email address *" aria-label="Email">
+<input required type="tel" name="phone" placeholder="Phone number *" aria-label="Phone">
+<input name="company" placeholder="Store or company name" aria-label="Company">
+
+<h3>Shipping address</h3>
+<input class="full" required name="street" placeholder="Street address *" aria-label="Street address">
+<input name="apt" placeholder="Apartment, suite, unit (optional)" aria-label="Apartment">
+<input required name="city" placeholder="City *" aria-label="City">
+<input required name="state" placeholder="State / Province / Region *" aria-label="State">
+<input required name="zip" placeholder="Postal / ZIP code *" aria-label="Postal code">
+<input required name="country" placeholder="Country *" aria-label="Country" value="United States">
+
+<label class="chk"><input type="checkbox" name="same" id="same" checked> Billing address is the same as shipping</label>
+
+<div id="bill" hidden>
+<h3>Billing address</h3>
+<input class="full" name="bstreet" placeholder="Street address" aria-label="Billing street">
+<input name="bapt" placeholder="Apartment, suite, unit (optional)" aria-label="Billing apartment">
+<input name="bcity" placeholder="City" aria-label="Billing city">
+<input name="bstate" placeholder="State / Province / Region" aria-label="Billing state">
+<input name="bzip" placeholder="Postal / ZIP code" aria-label="Billing postal">
+<input name="bcountry" placeholder="Country" aria-label="Billing country">
+</div>
+
+<h3>Order notes</h3>
+<textarea class="full" name="notes" rows="4" placeholder="Special instructions, preferred colours, delivery notes…" aria-label="Order notes"></textarea>
+
+<button class="btn lg full" type="submit" id="submit-order">Place order request</button>
+<p id="ok" class="full" hidden style="font-weight:600;color:var(--ink)">Thank you. Your email app should open with the order ready to send. We will confirm and arrange payment shortly.</p>
+</form>
+
+<aside class="os" id="os">
+<h3>Order summary</h3>
+<div id="summary"><p style="color:var(--mut)">Your cart is empty. <a href="shop.html" style="text-decoration:underline">Browse the shop</a>.</p></div>
+</aside>
+</div></section>
+</main>
+<footer id="ft"></footer><div id="dw"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  const same=document.getElementById('same'), bill=document.getElementById('bill');
+  same.addEventListener('change',()=>{bill.hidden=same.checked});
+  const sum=document.getElementById('summary');
+  if(!cart.length){return}
+  const ln=x=>x.p.c[x.c][1]*x.k*x.q;
+  const total=cart.reduce((a,x)=>a+ln(x),0);
+  sum.innerHTML=cart.map(x=>`<div class="li"><img src="${IM[x.p.im[0]]}" alt=""><div style="flex:1"><b>${x.p.t.split(',')[0]}</b><small>${x.p.c[x.c][0]} · ${x.p.sz[x.s??0]} · Pack of ${x.k} × ${x.q}</small></div><b>${$m(ln(x))}</b></div>`).join('')+
+    `<div class="tot"><span>Subtotal</span><span>${$m(total)}</span></div>
+     <p class="note">Shipping is calculated after we confirm your order. Payment is processed securely through our merchant account once the order is verified. You will receive an invoice or payment link by email.</p>`;
+  document.getElementById('ckf').onsubmit=function(e){
+    e.preventDefault();
+    if(!cart.length){alert('Your cart is empty.');return}
+    const f=e.target, v=Object.fromEntries(new FormData(f).entries());
+    const lines=cart.map(x=>`${x.q} × Pack of ${x.k} — ${x.p.t} (${x.p.c[x.c][0]}, size ${x.p.sz[x.s??0]}) = ${$m(ln(x))}`).join('\n');
+    const body=`NEW WHOLESALE ORDER REQUEST
+
+CONTACT
+Name: ${v.name}
+Email: ${v.email}
+Phone: ${v.phone}
+Company: ${v.company||'—'}
+
+SHIPPING ADDRESS
+${v.street}${v.apt?', '+v.apt:''}
+${v.city}, ${v.state} ${v.zip}
+${v.country}
+
+${v.same?'Billing same as shipping':'BILLING ADDRESS\n'+(v.bstreet||'')+(v.bapt?', '+v.bapt:'')+'\n'+(v.bcity||'')+', '+(v.bstate||'')+' '+(v.bzip||'')+'\n'+(v.bcountry||'')}
+
+ORDER
+${lines}
+
+Subtotal: ${$m(total)}
+
+Notes: ${v.notes||'—'}
+
+Please confirm availability and send payment instructions.`;
+    location.href='mailto:support@vynoox.com?subject='+encodeURIComponent('Wholesale order — '+v.name)+'&body='+encodeURIComponent(body);
+    document.getElementById('ok').hidden=false;
+  };
+})();
+</script>
+</body></html>
